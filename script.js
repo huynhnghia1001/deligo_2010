@@ -1,3 +1,22 @@
+// Try to play music as early as possible
+(function () {
+    const audio = document.createElement('audio');
+    audio.id = 'backgroundMusic';
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.autoplay = true;
+    audio.src = 'nhac.mp3';
+    audio.volume = 0.6;
+    audio.muted = false;
+
+    document.body.appendChild(audio);
+
+    // Try to play immediately
+    audio.play().catch(e => {
+        console.log('Early play attempt failed:', e);
+    });
+})();
+
 // Wait for DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', function () {
     console.log('DOM loaded, initializing app...');
@@ -538,9 +557,9 @@ document.addEventListener('DOMContentLoaded', function () {
         audio.muted = false;
         audio.volume = 0.6;
         audio.loop = true;
-        audio.currentTime = 3; // Skip 3 seconds
+        audio.currentTime = 0; // Start from beginning
 
-        // Force play
+        // Force play with multiple attempts
         const playPromise = audio.play();
 
         if (playPromise !== undefined) {
@@ -549,8 +568,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 updateMusicButton();
                 console.log('Music started successfully');
             }).catch(e => {
-                console.log('Auto-play blocked, will play on user interaction:', e);
-                // Don't update button state if auto-play failed
+                console.log('Auto-play blocked, trying alternative method:', e);
+                // Try alternative method
+                setTimeout(() => {
+                    audio.play().then(() => {
+                        isMusicPlaying = true;
+                        updateMusicButton();
+                        console.log('Music started with alternative method');
+                    }).catch(e2 => {
+                        console.log('Alternative method also failed:', e2);
+                    });
+                }, 100);
             });
         }
     }
@@ -562,17 +590,34 @@ document.addEventListener('DOMContentLoaded', function () {
             if (audio) {
                 audio.pause();
                 audio.currentTime = 0;
+                audio.muted = true; // Mute the audio when stopping
             }
             isMusicPlaying = false;
             updateMusicButton();
+            console.log('Music stopped successfully');
         } catch (error) {
             console.log('Stop music error:', error);
+        }
+    }
+
+    // Check actual audio state
+    function checkAudioState() {
+        const audio = document.getElementById('backgroundMusic');
+        if (audio) {
+            const actuallyPlaying = !audio.paused && !audio.muted && audio.currentTime > 0;
+            if (actuallyPlaying !== isMusicPlaying) {
+                console.log('Audio state mismatch detected, correcting...');
+                isMusicPlaying = actuallyPlaying;
+                updateMusicButton();
+            }
         }
     }
 
     // Update music button appearance
     function updateMusicButton() {
         if (!musicToggleBtn || !musicIcon) return;
+
+        console.log('Updating music button, isMusicPlaying:', isMusicPlaying);
 
         if (isMusicPlaying) {
             musicIcon.textContent = '⏸️';
@@ -655,7 +700,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Music toggle button event listener
     if (musicToggleBtn) {
-        musicToggleBtn.addEventListener('click', function () {
+        musicToggleBtn.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            console.log('Music button clicked, current state:', isMusicPlaying);
+
             if (isMusicPlaying) {
                 stopBackgroundMusic();
             } else {
@@ -729,13 +779,32 @@ document.addEventListener('DOMContentLoaded', function () {
     // Initialize the application
     console.log('Initializing application...');
 
+    // Try to play music immediately when DOM is ready
+    const audio = document.getElementById('backgroundMusic');
+    if (audio) {
+        audio.muted = false;
+        audio.volume = 0.6;
+        audio.loop = true;
+        audio.play().then(() => {
+            isMusicPlaying = true;
+            updateMusicButton();
+            console.log('Music started immediately on DOM ready');
+        }).catch(e => {
+            console.log('Immediate play failed, will try with timeouts:', e);
+        });
+    }
+
     // Create background particles
     createBackgroundParticles();
 
     // Auto-play music immediately with multiple attempts
     setTimeout(() => {
         playBackgroundMusic();
-    }, 100);
+    }, 50);
+
+    setTimeout(() => {
+        playBackgroundMusic();
+    }, 200);
 
     setTimeout(() => {
         playBackgroundMusic();
@@ -745,6 +814,10 @@ document.addEventListener('DOMContentLoaded', function () {
         playBackgroundMusic();
     }, 1000);
 
+    setTimeout(() => {
+        playBackgroundMusic();
+    }, 2000);
+
     // Try again after page loads
     window.addEventListener('load', () => {
         setTimeout(() => {
@@ -752,10 +825,30 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 1000);
     });
 
-    // Play on any user interaction (fallback)
-    document.addEventListener('click', playBackgroundMusic);
-    document.addEventListener('touchstart', playBackgroundMusic);
-    document.addEventListener('keydown', playBackgroundMusic);
+    // Play on any user interaction (fallback) - but not on music button
+    document.addEventListener('click', function (event) {
+        if (event.target !== musicToggleBtn && !musicToggleBtn.contains(event.target)) {
+            playBackgroundMusic();
+        }
+    });
+    document.addEventListener('touchstart', function (event) {
+        if (event.target !== musicToggleBtn && !musicToggleBtn.contains(event.target)) {
+            playBackgroundMusic();
+        }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.target !== musicToggleBtn && !musicToggleBtn.contains(event.target)) {
+            playBackgroundMusic();
+        }
+    });
+    document.addEventListener('mousemove', function (event) {
+        if (event.target !== musicToggleBtn && !musicToggleBtn.contains(event.target)) {
+            playBackgroundMusic();
+        }
+    });
+    document.addEventListener('scroll', function (event) {
+        playBackgroundMusic();
+    });
 
     // Play when page becomes visible/focused
     document.addEventListener('visibilitychange', () => {
@@ -776,6 +869,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Initialize music button
     updateMusicButton();
+
+    // Check audio state periodically
+    setInterval(checkAudioState, 1000);
 
     // Add keyboard support
     document.addEventListener('keydown', function (event) {
