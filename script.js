@@ -530,19 +530,19 @@ document.addEventListener('DOMContentLoaded', function () {
     function playBackgroundMusic() {
         const audio = document.getElementById('backgroundMusic');
         if (!audio) return;
-        
+
         // If already playing, don't restart
         if (isMusicPlaying && !audio.paused) return;
-        
+
         // Unmute and set properties
         audio.muted = false;
         audio.volume = 0.6;
         audio.loop = true;
         audio.currentTime = 3; // Skip 3 seconds
-        
+
         // Force play
         const playPromise = audio.play();
-        
+
         if (playPromise !== undefined) {
             playPromise.then(() => {
                 isMusicPlaying = true;
@@ -732,10 +732,18 @@ document.addEventListener('DOMContentLoaded', function () {
     // Create background particles
     createBackgroundParticles();
 
-    // Auto-play music immediately
+    // Auto-play music immediately with multiple attempts
+    setTimeout(() => {
+        playBackgroundMusic();
+    }, 100);
+
     setTimeout(() => {
         playBackgroundMusic();
     }, 500);
+
+    setTimeout(() => {
+        playBackgroundMusic();
+    }, 1000);
 
     // Try again after page loads
     window.addEventListener('load', () => {
@@ -748,6 +756,23 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('click', playBackgroundMusic);
     document.addEventListener('touchstart', playBackgroundMusic);
     document.addEventListener('keydown', playBackgroundMusic);
+
+    // Play when page becomes visible/focused
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !isMusicPlaying) {
+            setTimeout(() => {
+                playBackgroundMusic();
+            }, 200);
+        }
+    });
+
+    window.addEventListener('focus', () => {
+        if (!isMusicPlaying) {
+            setTimeout(() => {
+                playBackgroundMusic();
+            }, 200);
+        }
+    });
 
     // Initialize music button
     updateMusicButton();
