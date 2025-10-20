@@ -789,26 +789,41 @@ body {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    display: flex;
-    gap: 10px;
     z-index: 100;
 }
 
-.music-btn {
+.music-btn-round {
+    width: 60px;
+    height: 60px;
     background: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 25px;
+    border-radius: 50%;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-.music-btn:hover {
+.music-btn-round:hover {
     background: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.music-btn-round:active {
+    transform: translateY(0) scale(0.95);
+}
+
+.music-icon {
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.music-btn-round.playing .music-icon {
+    transform: scale(1.1);
 }
 
 /* Particles */
@@ -886,9 +901,13 @@ body {
         right: 10px;
     }
     
-    .music-btn {
-        padding: 10px 15px;
-        font-size: 0.9rem;
+    .music-btn-round {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .music-icon {
+        font-size: 1.2rem;
     }
 }
 
