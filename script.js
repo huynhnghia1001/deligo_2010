@@ -1,7 +1,7 @@
 // Wait for DOM to be fully loaded
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     console.log('DOM loaded, initializing app...');
-    
+
     // DOM Elements
     const countdownElements = {
         days: document.getElementById('days'),
@@ -15,16 +15,19 @@ document.addEventListener('DOMContentLoaded', function() {
     const messageTitle = document.getElementById('messageTitle');
     const messageText = document.getElementById('messageText');
     const closeMessageBtn = document.getElementById('closeMessage');
-    const playMusicBtn = document.getElementById('playMusic');
-    const pauseMusicBtn = document.getElementById('pauseMusic');
+    const musicToggleBtn = document.getElementById('musicToggle');
+    const musicIcon = musicToggleBtn ? musicToggleBtn.querySelector('.music-icon') : null;
     const particlesContainer = document.getElementById('particles');
+
+    // Music state
+    let isMusicPlaying = false;
 
     // Check if elements exist
     if (!giftBox) {
         console.error('Gift box element not found!');
         return;
     }
-    
+
     if (!messageSection) {
         console.error('Message section not found!');
         return;
@@ -82,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (countdownElements.hours) countdownElements.hours.textContent = '0';
             if (countdownElements.minutes) countdownElements.minutes.textContent = '0';
             if (countdownElements.seconds) countdownElements.seconds.textContent = '0';
-            
+
             // Show celebration effect
             showCelebrationEffect();
             return;
@@ -104,24 +107,24 @@ document.addEventListener('DOMContentLoaded', function() {
     updateCountdown(); // Initial call
 
     // Dev Team Gift Click Handler
-    giftBox.addEventListener('click', function() {
+    giftBox.addEventListener('click', function () {
         console.log('Dev Team gift clicked!');
-        
+
         // Try to play music on first click
         playBackgroundMusic();
-        
+
         // Smooth animation - gentle bounce
         this.style.transform = 'scale(0.98) translateY(2px)';
         setTimeout(() => {
             this.style.transform = '';
         }, 200);
-        
+
         // Play click sound
         playClickSound();
-        
+
         // Create dev team celebration effect
         createDevTeamCelebration();
-        
+
         // Show floating message
         setTimeout(() => {
             showFloatingMessage();
@@ -132,7 +135,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function showFloatingMessage() {
         console.log('Showing floating message...');
         const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-        
+
         // Create floating message element
         const floatingMsg = document.createElement('div');
         floatingMsg.className = 'floating-message';
@@ -140,14 +143,14 @@ document.addEventListener('DOMContentLoaded', function() {
             <h3>${randomMessage.title}</h3>
             <p>${randomMessage.text}</p>
         `;
-        
+
         document.body.appendChild(floatingMsg);
-        
+
         // Remove after animation
         setTimeout(() => {
             floatingMsg.remove();
         }, 3000);
-        
+
         console.log('Floating message displayed:', randomMessage.title);
     }
 
@@ -155,10 +158,10 @@ document.addEventListener('DOMContentLoaded', function() {
     function createDevTeamCelebration() {
         // Create dev team effect
         createDevTeamEffect();
-        
+
         // Create floating hearts
         createFloatingHearts();
-        
+
         // Create celebration pop
         createCelebrationPop();
     }
@@ -175,9 +178,9 @@ document.addEventListener('DOMContentLoaded', function() {
         devIcon.style.zIndex = '1000';
         devIcon.style.pointerEvents = 'none';
         devIcon.textContent = '🚗';
-        
+
         document.body.appendChild(devIcon);
-        
+
         // Animate dev icon
         const animation = devIcon.animate([
             { transform: 'translate(-50%, -50%) scale(0)', opacity: 0 },
@@ -187,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function() {
             duration: 1000,
             easing: 'ease-out'
         });
-        
+
         animation.onfinish = () => {
             devIcon.remove();
         };
@@ -196,7 +199,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Create Floating Hearts Effect
     function createFloatingHearts() {
         const hearts = ['💝', '🌸', '🎉', '✨', '💐', '🌺', '🎊', '🌟'];
-        
+
         for (let i = 0; i < 15; i++) {
             const heart = document.createElement('div');
             heart.style.position = 'fixed';
@@ -207,29 +210,29 @@ document.addEventListener('DOMContentLoaded', function() {
             heart.style.zIndex = '1000';
             heart.style.opacity = '0';
             heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-            
+
             document.body.appendChild(heart);
-            
+
             // Animate heart floating up
             const animation = heart.animate([
-                { 
-                    transform: 'translateY(0) rotate(0deg) scale(0)', 
-                    opacity: 0 
+                {
+                    transform: 'translateY(0) rotate(0deg) scale(0)',
+                    opacity: 0
                 },
-                { 
-                    transform: 'translateY(-20px) rotate(10deg) scale(1)', 
-                    opacity: 1 
+                {
+                    transform: 'translateY(-20px) rotate(10deg) scale(1)',
+                    opacity: 1
                 },
-                { 
-                    transform: 'translateY(-100vh) rotate(360deg) scale(0.5)', 
-                    opacity: 0 
+                {
+                    transform: 'translateY(-100vh) rotate(360deg) scale(0.5)',
+                    opacity: 0
                 }
             ], {
                 duration: 3000 + Math.random() * 2000,
                 easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                 delay: Math.random() * 1000
             });
-            
+
             animation.onfinish = () => {
                 heart.remove();
             };
@@ -250,29 +253,29 @@ document.addEventListener('DOMContentLoaded', function() {
             sparkle.style.pointerEvents = 'none';
             sparkle.style.zIndex = '1000';
             sparkle.style.boxShadow = '0 0 10px #ffb3ba';
-            
+
             document.body.appendChild(sparkle);
-            
+
             // Animate sparkle
             const animation = sparkle.animate([
-                { 
-                    transform: 'scale(0) rotate(0deg)', 
-                    opacity: 0 
+                {
+                    transform: 'scale(0) rotate(0deg)',
+                    opacity: 0
                 },
-                { 
-                    transform: 'scale(1.5) rotate(180deg)', 
-                    opacity: 1 
+                {
+                    transform: 'scale(1.5) rotate(180deg)',
+                    opacity: 1
                 },
-                { 
-                    transform: 'scale(0) rotate(360deg)', 
-                    opacity: 0 
+                {
+                    transform: 'scale(0) rotate(360deg)',
+                    opacity: 0
                 }
             ], {
                 duration: 2000,
                 easing: 'ease-out',
                 delay: Math.random() * 500
             });
-            
+
             animation.onfinish = () => {
                 sparkle.remove();
             };
@@ -291,9 +294,9 @@ document.addEventListener('DOMContentLoaded', function() {
         horn.style.zIndex = '1000';
         horn.style.pointerEvents = 'none';
         horn.textContent = '🚛';
-        
+
         document.body.appendChild(horn);
-        
+
         // Animate horn
         const animation = horn.animate([
             { transform: 'translate(-50%, -50%) scale(0)', opacity: 0 },
@@ -303,7 +306,7 @@ document.addEventListener('DOMContentLoaded', function() {
             duration: 1000,
             easing: 'ease-out'
         });
-        
+
         animation.onfinish = () => {
             horn.remove();
         };
@@ -322,14 +325,14 @@ document.addEventListener('DOMContentLoaded', function() {
             dust.style.top = '70%';
             dust.style.pointerEvents = 'none';
             dust.style.zIndex = '1000';
-            
+
             document.body.appendChild(dust);
-            
+
             const angle = (Math.PI * 2 * i) / 20;
             const velocity = 50 + Math.random() * 30;
             const endX = window.innerWidth / 2 + Math.cos(angle) * velocity;
             const endY = window.innerHeight * 0.7 + Math.sin(angle) * velocity;
-            
+
             const animation = dust.animate([
                 { transform: 'translate(0, 0) scale(1)', opacity: 1 },
                 { transform: `translate(${endX - window.innerWidth / 2}px, ${endY - window.innerHeight * 0.7}px) scale(0)`, opacity: 0 }
@@ -337,7 +340,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 duration: 1500,
                 easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
             });
-            
+
             animation.onfinish = () => {
                 dust.remove();
             };
@@ -359,28 +362,28 @@ document.addEventListener('DOMContentLoaded', function() {
         pop.style.zIndex = '1000';
         pop.style.pointerEvents = 'none';
         pop.style.boxShadow = '0 0 50px rgba(255, 154, 158, 0.5)';
-        
+
         document.body.appendChild(pop);
-        
+
         // Animate pop
         const animation = pop.animate([
-            { 
-                transform: 'translate(-50%, -50%) scale(0)', 
-                opacity: 1 
+            {
+                transform: 'translate(-50%, -50%) scale(0)',
+                opacity: 1
             },
-            { 
-                transform: 'translate(-50%, -50%) scale(1.5)', 
-                opacity: 0.8 
+            {
+                transform: 'translate(-50%, -50%) scale(1.5)',
+                opacity: 0.8
             },
-            { 
-                transform: 'translate(-50%, -50%) scale(2.5)', 
-                opacity: 0 
+            {
+                transform: 'translate(-50%, -50%) scale(2.5)',
+                opacity: 0
             }
         ], {
             duration: 1500,
             easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
         });
-        
+
         animation.onfinish = () => {
             pop.remove();
         };
@@ -388,7 +391,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Close Message
     if (closeMessageBtn) {
-        closeMessageBtn.addEventListener('click', function() {
+        closeMessageBtn.addEventListener('click', function () {
             console.log('Closing message...');
             if (messageSection) messageSection.style.display = 'none';
             document.body.style.overflow = 'auto';
@@ -396,7 +399,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Close message when clicking outside
-    window.addEventListener('click', function(event) {
+    window.addEventListener('click', function (event) {
         if (event.target === messageSection) {
             console.log('Closing message by clicking outside...');
             if (messageSection) messageSection.style.display = 'none';
@@ -409,7 +412,7 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log('Triggering celebration effects...');
         // Create confetti burst
         createConfettiBurst();
-        
+
         // Add smooth pulse effect instead of screen shake
         document.body.style.animation = 'smoothPulse 1s ease-in-out';
         setTimeout(() => {
@@ -421,7 +424,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function createConfettiBurst() {
         // Create sparkle effect
         createSparkleEffect();
-        
+
         // Create floating company logos
         createFloatingLogos();
     }
@@ -429,7 +432,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Create Floating Company Logos
     function createFloatingLogos() {
         const logos = ['🚗', '💻', '💝', '🌸', '🎉'];
-        
+
         for (let i = 0; i < 8; i++) {
             const logo = document.createElement('div');
             logo.style.position = 'fixed';
@@ -440,29 +443,29 @@ document.addEventListener('DOMContentLoaded', function() {
             logo.style.zIndex = '1000';
             logo.style.opacity = '0';
             logo.textContent = logos[Math.floor(Math.random() * logos.length)];
-            
+
             document.body.appendChild(logo);
-            
+
             // Animate logo floating
             const animation = logo.animate([
-                { 
-                    transform: 'translateY(0) scale(0) rotate(0deg)', 
-                    opacity: 0 
+                {
+                    transform: 'translateY(0) scale(0) rotate(0deg)',
+                    opacity: 0
                 },
-                { 
-                    transform: 'translateY(-30px) scale(1.2) rotate(180deg)', 
-                    opacity: 1 
+                {
+                    transform: 'translateY(-30px) scale(1.2) rotate(180deg)',
+                    opacity: 1
                 },
-                { 
-                    transform: 'translateY(-60px) scale(0.8) rotate(360deg)', 
-                    opacity: 0 
+                {
+                    transform: 'translateY(-60px) scale(0.8) rotate(360deg)',
+                    opacity: 0
                 }
             ], {
                 duration: 2500,
                 easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                 delay: Math.random() * 800
             });
-            
+
             animation.onfinish = () => {
                 logo.remove();
             };
@@ -474,7 +477,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const rect = element.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
-        
+
         for (let i = 0; i < 20; i++) {
             const particle = document.createElement('div');
             particle.style.position = 'fixed';
@@ -486,14 +489,14 @@ document.addEventListener('DOMContentLoaded', function() {
             particle.style.top = centerY + 'px';
             particle.style.pointerEvents = 'none';
             particle.style.zIndex = '1000';
-            
+
             document.body.appendChild(particle);
-            
+
             const angle = (Math.PI * 2 * i) / 20;
             const velocity = 100 + Math.random() * 50;
             const endX = centerX + Math.cos(angle) * velocity;
             const endY = centerY + Math.sin(angle) * velocity;
-            
+
             const animation = particle.animate([
                 { transform: 'translate(0, 0) scale(1)', opacity: 1 },
                 { transform: `translate(${endX - centerX}px, ${endY - centerY}px) scale(0)`, opacity: 0 }
@@ -501,7 +504,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 duration: 1000,
                 easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
             });
-            
+
             animation.onfinish = () => {
                 particle.remove();
             };
@@ -511,14 +514,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // Background Particles
     function createBackgroundParticles() {
         if (!particlesContainer) return;
-        
+
         for (let i = 0; i < 50; i++) {
             const particle = document.createElement('div');
             particle.className = 'particle';
             particle.style.left = Math.random() * 100 + '%';
             particle.style.animationDelay = Math.random() * 6 + 's';
             particle.style.animationDuration = (3 + Math.random() * 3) + 's';
-            
+
             particlesContainer.appendChild(particle);
         }
     }
@@ -528,6 +531,9 @@ document.addEventListener('DOMContentLoaded', function() {
         const audio = document.getElementById('backgroundMusic');
         if (!audio) return;
         
+        // If already playing, don't restart
+        if (isMusicPlaying && !audio.paused) return;
+        
         // Unmute and set properties
         audio.muted = false;
         audio.volume = 0.6;
@@ -535,9 +541,18 @@ document.addEventListener('DOMContentLoaded', function() {
         audio.currentTime = 3; // Skip 3 seconds
         
         // Force play
-        audio.play().catch(e => {
-            console.log('Auto-play blocked, will play on user interaction');
-        });
+        const playPromise = audio.play();
+        
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                isMusicPlaying = true;
+                updateMusicButton();
+                console.log('Music started successfully');
+            }).catch(e => {
+                console.log('Auto-play blocked, will play on user interaction:', e);
+                // Don't update button state if auto-play failed
+            });
+        }
     }
 
     function stopBackgroundMusic() {
@@ -548,10 +563,23 @@ document.addEventListener('DOMContentLoaded', function() {
                 audio.pause();
                 audio.currentTime = 0;
             }
-            isPlaying = false;
-            if (playMusicBtn) playMusicBtn.textContent = '🎵 Phát nhạc';
+            isMusicPlaying = false;
+            updateMusicButton();
         } catch (error) {
             console.log('Stop music error:', error);
+        }
+    }
+
+    // Update music button appearance
+    function updateMusicButton() {
+        if (!musicToggleBtn || !musicIcon) return;
+
+        if (isMusicPlaying) {
+            musicIcon.textContent = '⏸️';
+            musicToggleBtn.classList.add('playing');
+        } else {
+            musicIcon.textContent = '▶️';
+            musicToggleBtn.classList.remove('playing');
         }
     }
 
@@ -562,42 +590,42 @@ document.addEventListener('DOMContentLoaded', function() {
             const audioContext = new (window.AudioContext || window.webkitAudioContext)();
             const oscillator = audioContext.createOscillator();
             const gainNode = audioContext.createGain();
-            
+
             oscillator.connect(gainNode);
             gainNode.connect(audioContext.destination);
-            
+
             // Cheerful melody - Happy Birthday style
             const melody = [
-                {freq: 523, duration: 0.3}, // C5
-                {freq: 523, duration: 0.3}, // C5
-                {freq: 659, duration: 0.6}, // E5
-                {freq: 523, duration: 0.6}, // C5
-                {freq: 698, duration: 0.6}, // F5
-                {freq: 659, duration: 1.2}, // E5
-                
-                {freq: 523, duration: 0.3}, // C5
-                {freq: 523, duration: 0.3}, // C5
-                {freq: 659, duration: 0.6}, // E5
-                {freq: 523, duration: 0.6}, // C5
-                {freq: 784, duration: 0.6}, // G5
-                {freq: 698, duration: 1.2}, // F5
-                
-                {freq: 523, duration: 0.3}, // C5
-                {freq: 523, duration: 0.3}, // C5
-                {freq: 1047, duration: 0.6}, // C6
-                {freq: 784, duration: 0.6}, // G5
-                {freq: 698, duration: 0.6}, // F5
-                {freq: 659, duration: 1.2}, // E5
-                
-                {freq: 880, duration: 0.3}, // A5
-                {freq: 880, duration: 0.3}, // A5
-                {freq: 784, duration: 0.6}, // G5
-                {freq: 698, duration: 0.6}, // F5
-                {freq: 659, duration: 1.2} // E5
+                { freq: 523, duration: 0.3 }, // C5
+                { freq: 523, duration: 0.3 }, // C5
+                { freq: 659, duration: 0.6 }, // E5
+                { freq: 523, duration: 0.6 }, // C5
+                { freq: 698, duration: 0.6 }, // F5
+                { freq: 659, duration: 1.2 }, // E5
+
+                { freq: 523, duration: 0.3 }, // C5
+                { freq: 523, duration: 0.3 }, // C5
+                { freq: 659, duration: 0.6 }, // E5
+                { freq: 523, duration: 0.6 }, // C5
+                { freq: 784, duration: 0.6 }, // G5
+                { freq: 698, duration: 1.2 }, // F5
+
+                { freq: 523, duration: 0.3 }, // C5
+                { freq: 523, duration: 0.3 }, // C5
+                { freq: 1047, duration: 0.6 }, // C6
+                { freq: 784, duration: 0.6 }, // G5
+                { freq: 698, duration: 0.6 }, // F5
+                { freq: 659, duration: 1.2 }, // E5
+
+                { freq: 880, duration: 0.3 }, // A5
+                { freq: 880, duration: 0.3 }, // A5
+                { freq: 784, duration: 0.6 }, // G5
+                { freq: 698, duration: 0.6 }, // F5
+                { freq: 659, duration: 1.2 } // E5
             ];
-            
+
             let currentTime = audioContext.currentTime;
-            
+
             melody.forEach((note, index) => {
                 oscillator.frequency.setValueAtTime(note.freq, currentTime);
                 gainNode.gain.setValueAtTime(0.1, currentTime);
@@ -605,43 +633,33 @@ document.addEventListener('DOMContentLoaded', function() {
                 gainNode.gain.setValueAtTime(0, currentTime + note.duration);
                 currentTime += note.duration;
             });
-            
+
             oscillator.start();
             oscillator.stop(currentTime);
-            
+
             // Loop the melody
             setTimeout(() => {
-                if (isPlaying) {
+                if (isMusicPlaying) {
                     playCheerfulMusic();
                 }
             }, currentTime * 1000);
-            
-            isPlaying = true;
-            if (playMusicBtn) playMusicBtn.textContent = '🎵 Đang phát';
-            
+
+            isMusicPlaying = true;
+            updateMusicButton();
+
         } catch (error) {
             console.log('Web Audio API not supported:', error);
         }
     }
 
-    function stopBackgroundMusic() {
-        console.log('Stopping background music...');
-        isPlaying = false;
-        if (playMusicBtn) playMusicBtn.textContent = '🎵 Phát nhạc';
-    }
 
-    if (playMusicBtn) {
-        playMusicBtn.addEventListener('click', function() {
-            if (!isPlaying) {
-                playBackgroundMusic();
-            }
-        });
-    }
-
-    if (pauseMusicBtn) {
-        pauseMusicBtn.addEventListener('click', function() {
-            if (isPlaying) {
+    // Music toggle button event listener
+    if (musicToggleBtn) {
+        musicToggleBtn.addEventListener('click', function () {
+            if (isMusicPlaying) {
                 stopBackgroundMusic();
+            } else {
+                playBackgroundMusic();
             }
         });
     }
@@ -652,19 +670,19 @@ document.addEventListener('DOMContentLoaded', function() {
             const audioContext = new (window.AudioContext || window.webkitAudioContext)();
             const oscillator = audioContext.createOscillator();
             const gainNode = audioContext.createGain();
-            
+
             oscillator.connect(gainNode);
             gainNode.connect(audioContext.destination);
-            
+
             oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
             oscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.1);
-            
+
             gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
             gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
-            
+
             oscillator.start();
             oscillator.stop(audioContext.currentTime + 0.1);
-            
+
         } catch (error) {
             console.log('Click sound not available');
         }
@@ -674,7 +692,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function showCelebrationEffect() {
         // Create a big celebration
         createConfettiBurst();
-        
+
         // Show special message
         setTimeout(() => {
             if (messageTitle) messageTitle.textContent = '🎉 Chúc Mừng Ngày 20/10 🎉';
@@ -710,39 +728,44 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Initialize the application
     console.log('Initializing application...');
-    
+
     // Create background particles
     createBackgroundParticles();
-    
+
     // Auto-play music immediately
-    playBackgroundMusic();
-    
+    setTimeout(() => {
+        playBackgroundMusic();
+    }, 500);
+
     // Try again after page loads
-    window.addEventListener('load', playBackgroundMusic);
-    
-    // Play on any user interaction
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            playBackgroundMusic();
+        }, 1000);
+    });
+
+    // Play on any user interaction (fallback)
     document.addEventListener('click', playBackgroundMusic);
     document.addEventListener('touchstart', playBackgroundMusic);
-    
-    // Play button
-    if (playMusicBtn) {
-        playMusicBtn.addEventListener('click', playBackgroundMusic);
-    }
-    
+    document.addEventListener('keydown', playBackgroundMusic);
+
+    // Initialize music button
+    updateMusicButton();
+
     // Add keyboard support
-    document.addEventListener('keydown', function(event) {
+    document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && messageSection && messageSection.style.display === 'block') {
             messageSection.style.display = 'none';
             document.body.style.overflow = 'auto';
         }
     });
-    
+
     // Add touch support for mobile
-    giftBox.addEventListener('touchstart', function(event) {
+    giftBox.addEventListener('touchstart', function (event) {
         event.preventDefault();
         this.click();
     });
-    
+
     console.log('🎁 Ứng dụng chúc mừng 20/10 đã sẵn sàng! 🎁');
 });
 
@@ -750,12 +773,12 @@ document.addEventListener('DOMContentLoaded', function() {
 let konamiCode = [];
 const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
 
-document.addEventListener('keydown', function(event) {
+document.addEventListener('keydown', function (event) {
     konamiCode.push(event.code);
     if (konamiCode.length > konamiSequence.length) {
         konamiCode.shift();
     }
-    
+
     if (konamiCode.join(',') === konamiSequence.join(',')) {
         // Special easter egg effect
         console.log('Easter egg activated!');

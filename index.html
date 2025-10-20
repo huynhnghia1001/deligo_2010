@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
         <!-- Header Section -->
@@ -15,7 +19,7 @@
                 <div class="company-logo">
                     <img src="logo.jpg" alt="Company Logo" class="logo-img">
                     <div class="logo-text">
-                        <h2 class="company-name">2010_Deligo</h2>
+                        <h2 class="company-name">2010_DeliTech</h2>
                         <p class="company-tagline">Giải pháp vận tải thông minh</p>
                     </div>
                 </div>
@@ -48,7 +52,7 @@
         <section class="gift-section">
             <h2 class="section-title">🚗 Dev Team Chúc Mừng Đặc Biệt 🚗</h2>
             <p class="section-subtitle">Click vào để nhận lời chúc mừng từ Dev Team!</p>
-            
+
             <div class="gift-container">
                 <div class="dev-team-gift" id="giftBox">
                     <div class="running-car-container">
@@ -63,13 +67,13 @@
                         <div class="click-text">Click để nhận lời chúc!</div>
                     </div>
                 </div>
-                
+
                 <div class="road">
                     <div class="road-line"></div>
                     <div class="road-line"></div>
                     <div class="road-line"></div>
                 </div>
-                
+
                 <div class="sparkles">
                     <div class="sparkle"></div>
                     <div class="sparkle"></div>
@@ -95,8 +99,11 @@
         <section class="team-message">
             <div class="message-card">
                 <h3>💝 Lời Chúc Từ Dev Team 💝</h3>
-                <p>Chúng em muốn gửi lời chúc mừng đặc biệt đến tất cả các chị em trong công ty nhân ngày Phụ Nữ Việt Nam 20/10. Các chị em không chỉ là những người đồng nghiệp tuyệt vời mà còn là nguồn cảm hứng cho chúng em mỗi ngày.</p>
-                <p>Chúc các chị em luôn xinh đẹp, khỏe mạnh, hạnh phúc và thành công trong mọi việc. Cảm ơn các chị em đã luôn hỗ trợ và đồng hành cùng chúng em!</p>
+                <p>Chúng em muốn gửi lời chúc mừng đặc biệt đến tất cả các chị em trong công ty nhân ngày Phụ Nữ Việt
+                    Nam 20/10. Các chị em không chỉ là những người đồng nghiệp tuyệt vời mà còn là nguồn cảm hứng cho
+                    chúng em mỗi ngày.</p>
+                <p>Chúc các chị em luôn xinh đẹp, khỏe mạnh, hạnh phúc và thành công trong mọi việc. Cảm ơn các chị em
+                    đã luôn hỗ trợ và đồng hành cùng chúng em!</p>
                 <div class="signature">
                     <p>Với tình yêu thương,</p>
                     <p><strong>Dev Team 2010_Deligo</strong></p>
@@ -106,13 +113,14 @@
 
         <!-- Music Controls -->
         <div class="music-controls">
-            <button id="playMusic" class="music-btn">🎵 Phát nhạc</button>
-            <button id="pauseMusic" class="music-btn">⏸️ Tạm dừng</button>
+            <button id="musicToggle" class="music-btn-round">
+                <span class="music-icon">▶️</span>
+            </button>
         </div>
     </div>
 
     <!-- Background Music -->
-    <audio id="backgroundMusic" loop preload="auto" autoplay muted>
+    <audio id="backgroundMusic" loop preload="auto" autoplay>
         <source src="nhac.mp3" type="audio/mpeg">
         Your browser does not support the audio element.
     </audio>
@@ -122,4 +130,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
